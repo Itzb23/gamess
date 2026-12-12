@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">My Arcade Hub</title>
+    <link id="pageFavicon" rel="icon" href="">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --subtext-color: #aaaaaa;
+            --border-color: #333333;
+            --accent-color: #00ffcc;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .settings-btn {
+            background-color: var(--card-bg);
+            color: var(--accent-color);
+            border: 2px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .settings-btn:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+        h1 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            transition: color 0.3s;
+        }
+        .search-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .search-box {
+            display: flex;
+            width: 85%;
+            max-width: 450px;
+            gap: 8px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 15px;
+            border-radius: 25px;
+            border: 2px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            outline: none;
+        }
+        input[type="text"]:focus {
+            border-color: var(--accent-color);
+        }
+        .web-btn {
+            padding: 0 18px;
+            border-radius: 25px;
+            border: 2px solid var(--accent-color);
+            background-color: var(--accent-color);
+            color: #121212;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .game-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .game-card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px 20px;
+            width: 200px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .game-card:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-color);
+        }
+        .game-card a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            display: block;
+        }
+        .game-card p {
+            color: var(--subtext-color);
+            font-size: 14px;
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+        /* Settings Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 15px;
+            padding: 25px;
+            width: 90%;
+            max-width: 380px;
+            text-align: left;
+            color: var(--text-color);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .modal-header h2 {
+            margin: 0;
+            color: var(--accent-color);
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .setting-group {
+            margin-bottom: 16px;
+        }
+        .setting-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        .setting-group select, .setting-group input[type="text"] {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            box-sizing: border-box;
+        }
+        .setting-group input[type="color"] {
+            width: 100%;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: none;
+        }
+        .reset-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <button class="settings-btn" onclick="openSettings()">⚙️ Settings</button>
+    </div>
+
+    <h1 id="siteHeader">My Arcade Hub</h1>
+
+    <div class="search-container">
+        <!-- Web Search Engine Bar -->
+        <form class="search-box" id="webSearchForm" action="https://duckduckgo.com" method="get" target="_blank">
+            <input type="text" name="q" id="webSearchInput" placeholder="Search the web..." required>
+            <button type="submit" class="web-btn">Web</button>
+        </form>
+
+        <!-- Game Filter Bar -->
+        <div class="search-box">
+            <input type="text" id="gameSearchBar" onkeyup="filterGames()" placeholder="Filter games...">
+        </div>
+    </div>
+
+    <div class="game-grid" id="gameGrid">
+        <div class="game-card">
+            <a href="game1.html">Neon Jumper</a>
+            <p>Jump over obstacles</p>
+        </div>
+        <div class="game-card">
+            <a href="game2.html">Space Defender</a>
+            <p>Blast incoming asteroids</p>
+        </div>
+    </div>
+
+    <!-- Settings Popup -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Site Settings</h2>
+                <button class="close-btn" onclick="closeSettings()">&times;</button>
+            </div>
+
+            <div class="setting-group">
+                <label for="themeSelect">Background Theme</label>
+                <select id="themeSelect" onchange="updateTheme(this.value)">
+                    <option value="dark">Dark Mode (Default)</option>
+                    <option value="midnight">Midnight Blue</option>
+                    <option value="cyber">Cyber Purple</option>
+                    <option value="light">Light Mode</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="accentPicker">Accent Color</label>
+                <input type="color" id="accentPicker" value="#00ffcc" onchange="updateAccent(this.value)">
+            </div>
+
+            <div class="setting-group">
+                <label for="engineSelect">Web Search Engine</label>
+                <select id="engineSelect" onchange="updateEngine(this.value)">
+                    <option value="duckduckgo">DuckDuckGo</option>
+                    <option value="google">Google</option>
+                    <option value="bing">Bing</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="titleInput">Custom Site Title</label>
+                <input type="text" id="titleInput" placeholder="My Arcade Hub" oninput="updateSiteTitle(this.value)">
+            </div>
+
+            <div class="setting-group">
+                <label for="cloakSelect">Tab Cloak (Browser Tab Name)</label>
+                <select id="cloakSelect" onchange="updateCloak(this.value)">
+                    <option value="none">None (Default)</option>
+                    <option value="docs">Google Docs</option>
+                    <option value="drive">Google Drive</option>
+                    <option value="classroom">Classes</option>
+                </select>
+            </div>
+
+            <button class="reset-btn" onclick="resetSettings()">Reset to Default</button>
+        </div>
+    </div>
+
+    <script>
+        const themes = {
+            dark: { bg: "#121212", card: "#1e1e1e", text: "#ffffff", sub: "#aaaaaa", border: "#333333" },
+            midnight: { bg: "#0b132b", card: "#1c2541", text: "#ffffff", sub: "#a8b2d1", border: "#3a506b" },
+            cyber: { bg: "#1a0b2e", card: "#2d144d", text: "#ffffff", sub: "#c8b6ff", border: "#5a189a" },
+            light: { bg: "#f4f4f9", card: "#ffffff", text: "#121212", sub: "#555555", border: "#cccccc" }
+        };
+
+        const engines = {
+            duckduckgo: { url: "https://duckduckgo.com", param: "q", placeholder: "Search DuckDuckGo..." },
+            google: { url: "https://google.com", param: "q", placeholder: "Search Google..." },
+            bing: { url: "https://bing.com", param: "q", placeholder: "Search Bing..." }
+        };
+
+wsp guys this is my website
